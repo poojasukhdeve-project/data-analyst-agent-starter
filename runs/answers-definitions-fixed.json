@@ -1,0 +1,26 @@
+{
+  "q1": {
+    "answer": "20700",
+    "sql": null
+  },
+  "q2": {
+    "answer": "70.76%",
+    "sql": null
+  },
+  "q3": {
+    "answer": "Envoy Air",
+    "sql": null
+  },
+  "q4": {
+    "answer": "23.12",
+    "sql": null
+  },
+  "q5": {
+    "answer": "ORD",
+    "sql": null
+  },
+  "q6": {
+    "answer": "ORD-SEA",
+    "sql": null
+  }
+}

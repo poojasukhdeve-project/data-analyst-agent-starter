@@ -1,0 +1,26 @@
+{
+  "q1": {
+    "answer": "20700",
+    "sql": "WITH flights_clean AS (\r\n  SELECT DISTINCT * FROM flights WHERE arr_delay IS NOT NULL\r\n)\r\nSELECT COUNT(*) AS completed_flights\r\nFROM flights_clean\r\nWHERE flight_date = '2025-11-30'\r\n  AND cancelled = 0\r\n  AND diverted = 0;\r\n"
+  },
+  "q2": {
+    "answer": "73.03%",
+    "sql": "WITH flights_clean AS (\r\n  SELECT DISTINCT * FROM flights WHERE arr_delay IS NOT NULL\r\n)\r\nSELECT ROUND(\r\n  100.0 * SUM(CASE WHEN arr_delay < 15 THEN 1 ELSE 0 END) / COUNT(*),\r\n  2\r\n) AS on_time_pct\r\nFROM flights_clean\r\nWHERE flight_date BETWEEN '2025-11-26' AND '2025-11-30'\r\n  AND cancelled = 0\r\n  AND diverted = 0;\r\n"
+  },
+  "q3": {
+    "answer": "SkyWest Airlines",
+    "sql": "WITH flights_clean AS (\r\n  SELECT DISTINCT * FROM flights\r\n)\r\nSELECT a.airline_name, COUNT(*) AS cancellations\r\nFROM flights_clean f\r\nJOIN airlines a ON a.airline_code = f.airline_code\r\nWHERE f.flight_date BETWEEN '2025-11-26' AND '2025-11-30'\r\n  AND f.cancelled = 1\r\nGROUP BY a.airline_code, a.airline_name\r\nORDER BY cancellations DESC, a.airline_name ASC\r\nLIMIT 1;\r\n"
+  },
+  "q4": {
+    "answer": "14.91",
+    "sql": "WITH flights_clean AS (\r\n  SELECT DISTINCT * FROM flights WHERE arr_delay IS NOT NULL\r\n)\r\nSELECT ROUND(AVG(arr_delay), 2) AS average_arrival_delay\r\nFROM flights_clean\r\nWHERE flight_date BETWEEN '2025-11-26' AND '2025-11-30'\r\n  AND cancelled = 0\r\n  AND diverted = 0;\r\n"
+  },
+  "q5": {
+    "answer": "ORD",
+    "sql": "WITH flights_clean AS (\r\n  SELECT DISTINCT * FROM flights\r\n)\r\nSELECT origin, COUNT(*) AS scheduled_departures\r\nFROM flights_clean\r\nWHERE flight_date BETWEEN '2025-11-26' AND '2025-11-30'\r\nGROUP BY origin\r\nORDER BY scheduled_departures DESC, origin ASC\r\nLIMIT 1;\r\n"
+  },
+  "q6": {
+    "answer": "ORD-SEA",
+    "sql": "WITH flights_clean AS (\r\n  SELECT DISTINCT * FROM flights WHERE arr_delay IS NOT NULL\r\n)\r\nSELECT\r\n  origin || '-' || dest AS route,\r\n  ROUND(AVG(arr_delay), 2) AS average_arrival_delay,\r\n  COUNT(*) AS completed_flights\r\nFROM flights_clean\r\nWHERE flight_date BETWEEN '2025-11-26' AND '2025-11-30'\r\n  AND cancelled = 0\r\n  AND diverted = 0\r\nGROUP BY origin, dest\r\nHAVING COUNT(*) >= 50\r\nORDER BY average_arrival_delay DESC, route ASC\r\nLIMIT 1;\r\n"
+  }
+}
